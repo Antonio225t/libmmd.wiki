@@ -5,4 +5,4 @@ Welcome to the libmmd wiki!
 # File formats
 | File name | Documentation | Hexpat |
 | :---: | :---: | :---: |
-| VMD | here | VMD.hexpat |
+| VMD | here | [VMD.hexpat](https://github.com/Antonio225t/libmmd/blob/main/VMD/VMD.hexpat) |
