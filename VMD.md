@@ -1,5 +1,5 @@
 # VMD
-The **VMD** (**V**ocaloid **M**otion **D**ata) file contains keyframe informations.
+The **VMD** (**V**ocaloid **M**otion **D**ata) are little endian ordered file that contains keyframe informations of a model or the camera.
 
 ## Description
 This file can be used for storing keyframe informations about:
@@ -25,37 +25,37 @@ This is how the data is structured in the `VMD` file:
 | Offset | Type | Description |
 | :--- | :--: | :-- |
 | 0x00 | u32 | The number of keyframes |
-| 0x04 | [Bone Keyframe[]](#bone-keyframe) | Keyframe data |
+| 0x04 | [Bone Keyframe](#bone-keyframe)[] | Keyframe data |
 
 ### Morphs Keyframes
 | Offset | Type | Description |
 | :--- | :--: | :-- |
 | 0x00 | u32 | The number of keyframes |
-| 0x04 | [Morph Keyframe[]](#morph-keyframe) | Keyframe data |
+| 0x04 | [Morph Keyframe](#morph-keyframe)[] | Keyframe data |
 
 ### Cameras Keyframes
 | Offset | Type | Description |
 | :--- | :--: | :-- |
 | 0x00 | u32 | The number of keyframes |
-| 0x04 | [Camera Keyframe[]](#camera-keyframe) | Keyframe data |
+| 0x04 | [Camera Keyframe](#camera-keyframe)[] | Keyframe data |
 
 ### Lights Keyframes
 | Offset | Type | Description |
 | :--- | :--: | :-- |
 | 0x00 | u32 | The number of keyframes |
-| 0x04 | [Light Keyframe[]](#light-keyframe) | Keyframe data |
+| 0x04 | [Light Keyframe](#light-keyframe)[] | Keyframe data |
 
 ### Shadows Keyframes
 | Offset | Type | Description |
 | :--- | :--: | :-- |
 | 0x00 | u32 | The number of keyframes |
-| 0x04 | [Shadow Keyframe[]](#shadow-keyframe) | Keyframe data |
+| 0x04 | [Shadow Keyframe](#shadow-keyframe)[] | Keyframe data |
 
 ### Disp/IKs Keyframes
 | Offset | Type | Description |
 | :--- | :--: | :-- |
 | 0x00 | u32 | The number of keyframes |
-| 0x04 | [Disp/IK Keyframe[]](#dispik-keyframe) | Keyframe data |
+| 0x04 | [Disp/IK Keyframe](#dispik-keyframe)[] | Keyframe data |
 
 
 
@@ -103,6 +103,24 @@ This is how the data is structured in the `VMD` file:
 | 0x02 | s8 | The Y position of the start point |
 | 0x03 | s8 | The Y position of the end point |
 
+
+### Light Keyframe
+
+### Shadow Keyframe
+
+### Disp/IK Keyframe
+| Offset | Type | Description |
+| :--- | :--: | :-- |
+| 0x00 | u32 | The Frame |
+| 0x04 | u8 | If the Disposition is enabled (`00` for disabled `01` for enabled) |
+| 0x05 | u32 | The number of the IK bones to process |
+| 0x09 | [IK Keyframe](#ik-keyframe)[] | Keyframe data |
+
+### IK Keyframe
+| Offset | Type | Description |
+| :--- | :--: | :-- |
+| 0x00 | byte[20] | The japanese name of the bone in ShiftJIS |
+| 0x14 | u8 | If the IK is ON/OFF (`00` = OFF, `01` = ON) |
 
 
 
