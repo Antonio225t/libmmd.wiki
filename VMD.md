@@ -1,11 +1,11 @@
-# VMD
-The **VMD** (**V**ocaloid **M**otion **D**ata) are little endian ordered file that contains keyframe informations of a model or the camera.
+The **VMD** (**V**ocaloid **M**otion **D**ata) are [little endian](https://en.wikipedia.org/wiki/Endianness) ordered file that contains keyframe informations of a model or the camera.
 
 ## Description
 This file can be used for storing keyframe informations about:
 * When applied to the camera: The camera, light and shadow;
 * When applied to a model: The bones, morphs and IK bones.
-There are two versions and I'll cover the second version because the first is not very known to me (Antonio225 speaking here).
+> [!IMPORTANT]
+> There are two versions but I, Antonio225, am more familiar with the second version. So the second version is more documented than the first
 
 ## Data structure
 This is how the data is structured in the `VMD` file:
@@ -28,44 +28,6 @@ This is how the data is structured in the `VMD` file:
 | 0x00 | u32 | The number of keyframes |
 | 0x04 | [Bone Keyframe](#bone-keyframe)[] | Keyframe data |
 
-
-### Morphs Keyframes
-| Offset | Type | Description |
-| :--- | :--: | :-- |
-| 0x00 | u32 | The number of keyframes |
-| 0x04 | [Morph Keyframe](#morph-keyframe)[] | Keyframe data |
-
-
-### Cameras Keyframes
-| Offset | Type | Description |
-| :--- | :--: | :-- |
-| 0x00 | u32 | The number of keyframes |
-| 0x04 | [Camera Keyframe](#camera-keyframe)[] | Keyframe data |
-
-
-### Lights Keyframes
-| Offset | Type | Description |
-| :--- | :--: | :-- |
-| 0x00 | u32 | The number of keyframes |
-| 0x04 | [Light Keyframe](#light-keyframe)[] | Keyframe data |
-
-
-### Shadows Keyframes
-| Offset | Type | Description |
-| :--- | :--: | :-- |
-| 0x00 | u32 | The number of keyframes |
-| 0x04 | [Shadow Keyframe](#shadow-keyframe)[] | Keyframe data |
-
-
-### Disp/IKs Keyframes
-| Offset | Type | Description |
-| :--- | :--: | :-- |
-| 0x00 | u32 | The number of keyframes |
-| 0x04 | [Disp/IK Keyframe](#dispik-keyframe)[] | Keyframe data |
-
-
-
-
 ### Bone Keyframe
 | Offset | Type | Description |
 | :--- | :--: | :-- |
@@ -79,9 +41,79 @@ This is how the data is structured in the `VMD` file:
 ### Bone Interpolation Curve
 | Offset | Type | Description |
 | :--- | :--: | :-- |
-| TODO |
+| 0x00 | s8 | Section **X**: Point **Start[X]** |
+| 0x01 | s8 | Unused |
+| 0x02 | s8 | Unused |
+| 0x03 | s8 | Unused |
+| 0x04 | s8 | Section **X**: Point **Start[Y]** |
+| 0x05 | s8 | Unused |
+| 0x06 | s8 | Unused |
+| 0x07 | s8 | Unused |
+| 0x08 | s8 | Section **X**: Point **End[X]** |
+| 0x09 | s8 | Unused |
+| 0x0A | s8 | Unused |
+| 0x0B | s8 | Unused |
+| 0x0C | s8 | Section **X**: Point **End[Y]** |
+| 0x0D | s8 | Unused |
+| 0x0E | s8 | Unused |
+| 0x0F | s8 | Unused |
+| 0x10 | s8 | Section **Y**: Point **Start[X]** |
+| 0x11 | s8 | Unused |
+| 0x12 | s8 | Unused |
+| 0x13 | s8 | Unused |
+| 0x14 | s8 | Section **Y**: Point **Start[Y]** |
+| 0x15 | s8 | Unused |
+| 0x16 | s8 | Unused |
+| 0x17 | s8 | Unused |
+| 0x18 | s8 | Section **Y**: Point **End[X]** |
+| 0x19 | s8 | Unused |
+| 0x1A | s8 | Unused |
+| 0x1B | s8 | Unused |
+| 0x1C | s8 | Section **Y**: Point **End[Y]** |
+| 0x1D | s8 | Unused |
+| 0x1E | s8 | Unused |
+| 0x1F | s8 | Unused |
+| 0x20 | s8 | Section **Z**: Point **Start[X]** |
+| 0x21 | s8 | Unused |
+| 0x22 | s8 | Unused |
+| 0x23 | s8 | Unused |
+| 0x24 | s8 | Section **Z**: Point **Start[Y]** |
+| 0x25 | s8 | Unused |
+| 0x26 | s8 | Unused |
+| 0x27 | s8 | Unused |
+| 0x28 | s8 | Section **Z**: Point **End[X]** |
+| 0x29 | s8 | Unused |
+| 0x2A | s8 | Unused |
+| 0x2B | s8 | Unused |
+| 0x2C | s8 | Section **Z**: Point **End[Y]** |
+| 0x2D | s8 | Unused |
+| 0x2E | s8 | Unused |
+| 0x2F | s8 | Unused |
+| 0x30 | s8 | Section **Rotation**: Point **Start[Y]** |
+| 0x31 | s8 | Unused |
+| 0x32 | s8 | Unused |
+| 0x33 | s8 | Unused |
+| 0x34 | s8 | Section **Rotation**: Point **Start[X]** |
+| 0x35 | s8 | Unused |
+| 0x36 | s8 | Unused |
+| 0x37 | s8 | Unused |
+| 0x38 | s8 | Section **Rotation**: Point **End[X]** |
+| 0x39 | s8 | Unused |
+| 0x3A | s8 | Unused |
+| 0x3B | s8 | Unused |
+| 0x3C | s8 | Section **Rotation**: Point **End[Y]** |
+| 0x3D | s8 | Unused |
+| 0x3E | s8 | Unused |
+| 0x3F | s8 | Unused |
 
 
+
+
+### Morphs Keyframes
+| Offset | Type | Description |
+| :--- | :--: | :-- |
+| 0x00 | u32 | The number of keyframes |
+| 0x04 | [Morph Keyframe](#morph-keyframe)[] | Keyframe data |
 
 ### Morph Keyframe
 | Offset | Type | Description |
@@ -89,6 +121,14 @@ This is how the data is structured in the `VMD` file:
 | 0x00 | byte[15] | The japanese name of the bone in ShiftJIS |
 | 0x0F | u32 | The frame number |
 | 0x13 | float | The morph value (0.0 = completely disabled, 1.0 = completely enabled) |
+
+
+
+### Cameras Keyframes
+| Offset | Type | Description |
+| :--- | :--: | :-- |
+| 0x00 | u32 | The number of keyframes |
+| 0x04 | [Camera Keyframe](#camera-keyframe)[] | Keyframe data |
 
 ### Camera Keyframe
 | Offset | Type | Description |
@@ -116,13 +156,18 @@ This is how the data is structured in the `VMD` file:
 
 
 
+### Lights Keyframes
+| Offset | Type | Description |
+| :--- | :--: | :-- |
+| 0x00 | u32 | The number of keyframes |
+| 0x04 | [Light Keyframe](#light-keyframe)[] | Keyframe data |
+
 ### Light Keyframe
 | Offset | Type | Description |
 | :--- | :--: | :-- |
 | 0x00 | u32 | The frame number |
 | 0x04 | [Light Color](#light-color) | Color of the light |
 | 0x10 | [Coordinates](#coordinates) | Direction |
-
 
 ### Light Color
 | Offset | Type | Description |
@@ -133,6 +178,12 @@ This is how the data is structured in the `VMD` file:
 
 
 
+### Shadows Keyframes
+| Offset | Type | Description |
+| :--- | :--: | :-- |
+| 0x00 | u32 | The number of keyframes |
+| 0x04 | [Shadow Keyframe](#shadow-keyframe)[] | Keyframe data |
+
 ### Shadow Keyframe
 | Offset | Type | Description |
 | :--- | :--: | :-- |
@@ -141,6 +192,12 @@ This is how the data is structured in the `VMD` file:
 | 0x05 | float | The shadow range (0.1 = 0, 0.0001 = 9999)
 
 
+
+### Disp/IKs Keyframes
+| Offset | Type | Description |
+| :--- | :--: | :-- |
+| 0x00 | u32 | The number of keyframes |
+| 0x04 | [Disp/IK Keyframe](#dispik-keyframe)[] | Keyframe data |
 
 ### Disp/IK Keyframe
 | Offset | Type | Description |
