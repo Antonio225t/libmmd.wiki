@@ -62,11 +62,11 @@ This is how the data is structured in the `VMD` file:
 ### Bone Keyframe
 | Offset | Type | Description |
 | :--- | :--: | :-- |
-| 0x00 | byte[15] | The japanese name of the bone in ShiftJIS. |
-| 0x0F | float | The frame position of the keyframe |
+| 0x00 | byte[15] | The japanese name of the bone in ShiftJIS |
+| 0x0F | float | The frame number |
 | 0x13 | [Coordinates](#coordinates) | The Position |
-| 0x1F | [Coordinates](#coordinates)  | The Rotation |
-| 0x2B | float | The W Rotation (weight?) |
+| 0x1F | [Coordinates](#coordinates)  | The Rotation (in radiants) |
+| 0x2B | float | The W Rotation (weight?) (in radiants) |
 | 0x2F | [Bone Interpolation Curve](#bone-interpolation-curve) | The interpolation curve of the rotations |
 
 ### Bone Interpolation Curve
@@ -76,23 +76,27 @@ This is how the data is structured in the `VMD` file:
 
 
 ### Morph Keyframe
-
+| Offset | Type | Description |
+| :--- | :--: | :-- |
+| 0x00 | byte[15] | The japanese name of the bone in ShiftJIS |
+| 0x0F | u32 | The frame number |
+| 0x13 | float | The morph value (0.0 = completely disabled, 1.0 = completely enabled) |
 
 ### Camera Keyframe
 | Offset | Type | Description |
 | :--- | :--: | :-- |
 | 0x00 | u32 | The frame number |
-| 0x04 | float | The camera's distance it's origin |
-| 0x08 | [Coordinates](#coordinates) | The camera position |
-| 0x14 | [Coordinates](#coordinates) | The camera rotation |
+| 0x04 | float | The camera's distance from it's origin |
+| 0x08 | [Coordinates](#coordinates) | The camera Position |
+| 0x14 | [Coordinates](#coordinates) | The camera Rotation (in radiants) |
 | 0x20 | [Camera Interpolation Curve](#camera-interpolation-curve) | The interpolation curve section of the X Position |
 | 0x24 | [Camera Interpolation Curve](#camera-interpolation-curve) | The interpolation curve section of the Y Position |
 | 0x28 | [Camera Interpolation Curve](#camera-interpolation-curve) | The interpolation curve section of the Z Position |
 | 0x2C | [Camera Interpolation Curve](#camera-interpolation-curve) | The interpolation curve section of the Rotation |
 | 0x30 | [Camera Interpolation Curve](#camera-interpolation-curve) | The interpolation curve section of the Distance |
 | 0x34 | [Camera Interpolation Curve](#camera-interpolation-curve) | The interpolation curve section of the View Angle |
-| 0x38 | u32 | The View Angle |
-| 0x3C | u8 | If the prespective is disabled (`00` for prespective enabled, `01` for prespective disabled) |
+| 0x38 | u32 | The View Angle (The FOV) |
+| 0x3C | u8 | If the prespective is ON/OFF (`00` = ON, `01` = OFF) |
 
 
 ### Camera Interpolation Curve
