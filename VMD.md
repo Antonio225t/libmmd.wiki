@@ -85,17 +85,17 @@ This is how the data is structured in the `VMD` file:
 | 0x04 | float | The camera's distance it's origin |
 | 0x08 | [Coordinates](#coordinates) | The camera position |
 | 0x14 | [Coordinates](#coordinates) | The camera rotation |
-| 0x20 | [Camera Interpolation Curve Section](#camera-interpolation-curve-section) | The interpolation curve section of the X Position |
-| 0x24 | [Camera Interpolation Curve Section](#camera-interpolation-curve-section) | The interpolation curve section of the Y Position |
-| 0x28 | [Camera Interpolation Curve Section](#camera-interpolation-curve-section) | The interpolation curve section of the Z Position |
-| 0x2C | [Camera Interpolation Curve Section](#camera-interpolation-curve-section) | The interpolation curve section of the Rotation |
-| 0x30 | [Camera Interpolation Curve Section](#camera-interpolation-curve-section) | The interpolation curve section of the Distance |
-| 0x34 | [Camera Interpolation Curve Section](#camera-interpolation-curve-section) | The interpolation curve section of the View Angle |
+| 0x20 | [Camera Interpolation Curve](#camera-interpolation-curve) | The interpolation curve section of the X Position |
+| 0x24 | [Camera Interpolation Curve](#camera-interpolation-curve) | The interpolation curve section of the Y Position |
+| 0x28 | [Camera Interpolation Curve](#camera-interpolation-curve) | The interpolation curve section of the Z Position |
+| 0x2C | [Camera Interpolation Curve](#camera-interpolation-curve) | The interpolation curve section of the Rotation |
+| 0x30 | [Camera Interpolation Curve](#camera-interpolation-curve) | The interpolation curve section of the Distance |
+| 0x34 | [Camera Interpolation Curve](#camera-interpolation-curve) | The interpolation curve section of the View Angle |
 | 0x38 | u32 | The View Angle |
 | 0x3C | u8 | If the prespective is disabled (`00` for prespective enabled, `01` for prespective disabled) |
 
 
-### Camera Interpolation Curve Section
+### Camera Interpolation Curve
 | Offset | Type | Description |
 | :--- | :--: | :-- |
 | 0x00 | s8 | The X position of the start point |
