@@ -21,11 +21,13 @@ This is how the data is structured in the `VMD` file:
 | n | [Shadows Keyframes](#shadows-keyframes) | The keyframes of the camera self-shadow |
 | n | [Disp/IKs Keyframes](#dispiks-keyframes) | The keyframes of the model's disposition & IK bones |
 
+
 ### Bones Keyframes
 | Offset | Type | Description |
 | :--- | :--: | :-- |
 | 0x00 | u32 | The number of keyframes |
 | 0x04 | [Bone Keyframe](#bone-keyframe)[] | Keyframe data |
+
 
 ### Morphs Keyframes
 | Offset | Type | Description |
@@ -33,11 +35,13 @@ This is how the data is structured in the `VMD` file:
 | 0x00 | u32 | The number of keyframes |
 | 0x04 | [Morph Keyframe](#morph-keyframe)[] | Keyframe data |
 
+
 ### Cameras Keyframes
 | Offset | Type | Description |
 | :--- | :--: | :-- |
 | 0x00 | u32 | The number of keyframes |
 | 0x04 | [Camera Keyframe](#camera-keyframe)[] | Keyframe data |
+
 
 ### Lights Keyframes
 | Offset | Type | Description |
@@ -45,17 +49,20 @@ This is how the data is structured in the `VMD` file:
 | 0x00 | u32 | The number of keyframes |
 | 0x04 | [Light Keyframe](#light-keyframe)[] | Keyframe data |
 
+
 ### Shadows Keyframes
 | Offset | Type | Description |
 | :--- | :--: | :-- |
 | 0x00 | u32 | The number of keyframes |
 | 0x04 | [Shadow Keyframe](#shadow-keyframe)[] | Keyframe data |
 
+
 ### Disp/IKs Keyframes
 | Offset | Type | Description |
 | :--- | :--: | :-- |
 | 0x00 | u32 | The number of keyframes |
 | 0x04 | [Disp/IK Keyframe](#dispik-keyframe)[] | Keyframe data |
+
 
 
 
@@ -73,6 +80,7 @@ This is how the data is structured in the `VMD` file:
 | Offset | Type | Description |
 | :--- | :--: | :-- |
 | TODO |
+
 
 
 ### Morph Keyframe
@@ -98,7 +106,6 @@ This is how the data is structured in the `VMD` file:
 | 0x38 | u32 | The View Angle (The FOV) |
 | 0x3C | u8 | If the prespective is ON/OFF (`00` = ON, `01` = OFF) |
 
-
 ### Camera Interpolation Curve
 | Offset | Type | Description |
 | :--- | :--: | :-- |
@@ -108,9 +115,32 @@ This is how the data is structured in the `VMD` file:
 | 0x03 | s8 | The Y position of the end point |
 
 
+
 ### Light Keyframe
+| Offset | Type | Description |
+| :--- | :--: | :-- |
+| 0x00 | u32 | The frame number |
+| 0x04 | [Light Color](#light-color) | Color of the light |
+| 0x10 | [Coordinates](#coordinates) | Direction |
+
+
+### Light Color
+| Offset | Type | Description |
+| :--- | :--: | :-- |
+| 0x00 | float | R |
+| 0x04 | float | G |
+| 0x08 | float | B |
+
+
 
 ### Shadow Keyframe
+| Offset | Type | Description |
+| :--- | :--: | :-- |
+| 0x00 | u32 | The frame number |
+| 0x04 | u8 | The mode (`00` = OFF, `01` = MODE1, `02` = MODE2) |
+| 0x05 | float | The shadow range (0.1 = 0, 0.0001 = 9999)
+
+
 
 ### Disp/IK Keyframe
 | Offset | Type | Description |
