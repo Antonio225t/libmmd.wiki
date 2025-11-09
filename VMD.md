@@ -36,7 +36,7 @@ This is how the data is structured in the `VMD` file:
 | 0x13 | [Coordinates](#coordinates) | The Position |
 | 0x1F | [Coordinates](#coordinates)  | The Rotation (in radiants) |
 | 0x2B | float | The W Rotation (weight?) (in radiants) |
-| 0x2F | [Bone Interpolation Curve](#bone-interpolation-curve) | The interpolation curve of the rotations |
+| 0x2F | [Bone Interpolation Curve](#bone-interpolation-curve) | The interpolation curve of the X, Y and Z positions and the rotation |
 
 ### Bone Interpolation Curve
 | Offset | Type | Description |
