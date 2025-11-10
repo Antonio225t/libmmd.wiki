@@ -12,7 +12,7 @@ This is how the data is structured in the `VMD` file:
 
 | Offset | Type | Description |
 | :--- | :--: | :-- |
-| 0x00 | byte[30] | Magic. `Vocaloid Motion Data file` for version 1 or `Vocaloid Motion Data 0002` for version 2 |
+| 0x00 | byte[30] | Magic (`Vocaloid Motion Data file` = version 1, `Vocaloid Motion Data 0002` = version 2) |
 | 0x1E | byte[20] | The name of the model used to save the keyframes encoded in ShiftJIS. NOTE: In version 1 it's `byte[15]` not `byte[20]` |
 | n | [Bones Keyframes](#bones-keyframes) | The keyframes of the model's bones |
 | n | [Morphs Keyframes](#morphs-keyframes) | The keyframes of the model's morphs |
