@@ -1,4 +1,4 @@
-The **VMD** (**V**ocaloid **M**otion **D**ata) are [little endian](https://en.wikipedia.org/wiki/Endianness) ordered file that contains keyframe informations of a model or the camera.
+The **VMD** (**V**ocaloid **M**otion **D**ata) is a [little endian](https://en.wikipedia.org/wiki/Endianness) ordered file that contains keyframe informations of a model or the camera.
 
 ## Description
 This file can be used for storing keyframe informations about:
